@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Agente ENEM IA</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.container {
+  background: rgba(0,0,0,0.4);
+  padding: 25px;
+  border-radius: 15px;
+  width: 380px;
+}
+
+input, select, button, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: #00ffcc;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#chat {
+  margin-top: 15px;
+  max-height: 200px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h2>🎯 Agente ENEM IA</h2>
+
+  <input type="number" id="horas" placeholder="Horas por dia">
+
+  <select id="dificuldade">
+    <option>Matemática</option>
+    <option>Português</option>
+    <option>Ciências</option>
+    <option>Humanas</option>
+  </select>
+
+  <button onclick="gerarPlano()">Gerar Plano</button>
+
+  <div id="resultado"></div>
+
+  <hr>
+
+  <h3>🤖 Assistente IA</h3>
+  <textarea id="pergunta" placeholder="Digite sua dúvida..."></textarea>
+  <button onclick="responderIA()">Perguntar</button>
+
+  <div id="chat"></div>
+</div>
+
+<script>
+function gerarPlano() {
+  let horas = document.getElementById("horas").value;
+  let dificuldade = document.getElementById("dificuldade").value;
+
+  let plano = `
+    <p><strong>${horas}h/dia</strong></p>
+    <p>Foco: ${dificuldade}</p>
+    <ul>
+      <li>📚 Teoria</li>
+      <li>📝 Exercícios</li>
+      <li>🔁 Revisão</li>
+    </ul>
+  `;
+
+  document.getElementById("resultado").innerHTML = plano;
+}
+
+function responderIA() {
+  let pergunta = document.getElementById("pergunta").value;
+  let chat = document.getElementById("chat");
+
+  let resposta = gerarResposta(pergunta);
+
+  chat.innerHTML += `<p><strong>Você:</strong> ${pergunta}</p>`;
+  chat.innerHTML += `<p><strong>IA:</strong> ${resposta}</p>`;
+}
+
+function gerarResposta(pergunta) {
+  pergunta = pergunta.toLowerCase();
+
+  if (pergunta.includes("matemática")) {
+    return "Foque em porcentagem, regra de 3 e funções. Quer exercícios?";
+  }
+
+  if (pergunta.includes("redação")) {
+    return "Use estrutura: introdução + 2 argumentos + conclusão com solução.";
+  }
+
+  if (pergunta.includes("física")) {
+    return "Estude energia, velocidade e leis de Newton.";
+  }
+
+  if (pergunta.includes("química")) {
+    return "Foque em pH, reações e tabela periódica.";
+  }
+
+  return "Boa pergunta! Continue praticando e revisando diariamente 🚀";
+}
+</script>
+
+</body>
+</html>
